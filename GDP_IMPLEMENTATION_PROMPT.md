@@ -7,9 +7,9 @@ Originally adapted from [the SkillsBuild tennis planning exercise](https://githu
 ## Reusable prompt
 
 ```text
-Review and implement the Malaysia GDP Predictor using @/Global Economy Indicators.csv and @/gdp_qtr_nominal.csv. Use Malaysia records only. Inspect all supplied columns, all Malaysia annual observations, and all quarterly series, rather than stopping at the global file's first ten records.
+Review and implement the Malaysia GDP Predictor using @/data/Global Economy Indicators.csv and @/data/gdp_qtr_nominal.csv. Use Malaysia records only. Inspect all supplied columns, all Malaysia annual observations, and all quarterly series, rather than stopping at the global file's first ten records.
 
-Audit country IDs, unique years/quarters, gaps, missing values, duplicate indicators, numeric validity, GDP units and the actual latest observation. Preserve raw source files. Use root CSVs as the canonical inputs and verify any data/ copies before treating them as interchangeable.
+Audit country IDs, unique years/quarters, gaps, missing values, duplicate indicators, numeric validity, GDP units and the actual latest observation. Preserve the raw inputs in data/.
 
 Check quarterly records against https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.csv and use its metadata: https://open.dosm.gov.my/data-catalogue/gdp_qtr_nominal. Quarterly abs values are nominal GDP in RM million. Verify both supplied growth series mathematically. Sum only complete four-quarter years as actual annual totals.
 

@@ -1,6 +1,6 @@
 {
-  "annual_file": "C:\\Users\\anasa\\OneDrive\\Desktop\\gdp predictor\\Global Economy Indicators.csv",
-  "quarterly_file": "C:\\Users\\anasa\\OneDrive\\Desktop\\gdp predictor\\gdp_qtr_nominal.csv",
+  "annual_file": "data/Global Economy Indicators.csv",
+  "quarterly_file": "data/gdp_qtr_nominal.csv",
   "annual_sha256": "858e69c3d62a9272513e9d49ed69fa4cf9a141e7bc6dd3d0a45330d235ef8d9a",
   "quarterly_sha256": "dcb942aa9b046f4dd31b490e24df16ce354300ca962e9fbb85809a1e41f4ac71",
   "annual_all_rows": 10512,

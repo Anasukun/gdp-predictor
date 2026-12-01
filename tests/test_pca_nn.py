@@ -8,14 +8,14 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.pca_nn import (METHODS, ROOT, annual_forecast, backtest_quarterly,
+from src.pca_nn import (ANNUAL_INPUT, QUARTERLY_INPUT, METHODS, ROOT, annual_forecast, backtest_quarterly,
                         complete_annual, fit_quarterly, forecast_path,
                         quarterly_features, read_sources)
 
 
 @pytest.fixture(scope="module")
 def sources():
-    return read_sources(ROOT / "Global Economy Indicators.csv", ROOT / "gdp_qtr_nominal.csv")
+    return read_sources(ROOT / ANNUAL_INPUT, ROOT / QUARTERLY_INPUT)
 
 
 def test_duplicate_quarters_are_rejected_before_summing(sources, tmp_path):
@@ -23,7 +23,7 @@ def test_duplicate_quarters_are_rejected_before_summing(sources, tmp_path):
     path = tmp_path / "duplicate.csv"
     pd.concat([q, q.iloc[:1]]).to_csv(path, index=False)
     with pytest.raises(ValueError, match="Duplicate quarter"):
-        read_sources(ROOT / "Global Economy Indicators.csv", path)
+        read_sources(ROOT / ANNUAL_INPUT, path)
     with pytest.raises(ValueError, match="Duplicate quarters"):
         complete_annual(pd.concat([sources[3], sources[3].iloc[:1]]))
 

@@ -4,7 +4,7 @@ This specification supersedes the earlier annual Random Forest plan. The user's 
 
 ## Phase 1: inspect and preserve sources - complete
 
-Inspect all headers, all Malaysia annual records and all three quarterly series. Keep non-Malaysia observations out of model fitting. Preserve both root and `data/` raw files. Record input paths and SHA-256 hashes. Verify local quarterly observations against the official OpenDOSM download without replacing the raw source.
+Inspect all headers, all Malaysia annual records and all three quarterly series. Keep non-Malaysia observations out of model fitting. Keep one copy of each raw input in `data/`. Record input paths and SHA-256 hashes. Verify local quarterly observations against the official OpenDOSM download without replacing the raw source.
 
 Implementation: `read_sources()` and `run_analysis()` in `src/pca_nn.py`.
 

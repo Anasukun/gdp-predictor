@@ -28,7 +28,7 @@ The real GDP refresh script downloads the [OpenDOSM annual real GDP series](http
 
 Run `python -m streamlit run src/app.py` to open the legacy website. The Python suites can be run with `python -m pytest -q` in an existing analysis workspace. Some legacy suites require local generated files ignored by Git.
 
-The data audit and training run saves reproducible outputs without editing either raw CSV. Run it again after updating data. The script uses root CSVs first and falls back to `data/` only if a root file is absent. Root and `data/` copies matched at this review. Direct script execution works with this computer's isolated Python configuration.
+The data audit and training run uses `data/Global Economy Indicators.csv` and `data/gdp_qtr_nominal.csv`. Run it again after updating the data. To refresh the quarterly nominal input, run `python fetch_dosm_gdp.py`.
 
 ## What was evaluated
 

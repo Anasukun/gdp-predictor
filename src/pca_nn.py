@@ -25,18 +25,14 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
+ANNUAL_INPUT = Path("data/Global Economy Indicators.csv")
+QUARTERLY_INPUT = Path("data/gdp_qtr_nominal.csv")
 GDP = "Gross Domestic Product (GDP)"
 OFFICIAL_URL = "https://storage.dosm.gov.my/gdp/gdp_qtr_nominal.csv"
 METHODS = ("PCA + neural network", "PCA + ridge", "Seasonal naive", "Seasonal drift")
 Q_FEATURES = [f"log_change_lag_{i}" for i in range(8)] + [
     "latest_log_yoy", "next_quarter_sin", "next_quarter_cos"
 ]
-
-
-def source_path(name, root=ROOT):
-    """The root files are authoritative; data/ is a fallback, never a silent merge."""
-    path = root / name
-    return path if path.exists() else root / "data" / name
 
 
 def read_sources(annual_path, quarterly_path):
@@ -282,8 +278,8 @@ def residual_scenarios(model, series, periods, residuals, simulations=400):
 def run_analysis(root=ROOT, verify_live=True):
     out = root / "outputs"
     out.mkdir(exist_ok=True)
-    annual_path = source_path("Global Economy Indicators.csv", root)
-    q_path = source_path("gdp_qtr_nominal.csv", root)
+    annual_path = root / ANNUAL_INPUT
+    q_path = root / QUARTERLY_INPUT
     all_annual, annual, q, series = read_sources(annual_path, q_path)
     live = {"status": "not checked"}
     if verify_live:
@@ -362,7 +358,7 @@ def run_analysis(root=ROOT, verify_live=True):
     development = metrics[metrics.partition.eq("development") & metrics.horizon.eq(1)]
     best = development.loc[development.mae_rm_million.idxmin(), "method"]
     profile = dict(
-        annual_file=str(annual_path), quarterly_file=str(q_path),
+        annual_file=ANNUAL_INPUT.as_posix(), quarterly_file=QUARTERLY_INPUT.as_posix(),
         annual_sha256=hashlib.sha256(annual_path.read_bytes()).hexdigest(),
         quarterly_sha256=hashlib.sha256(q_path.read_bytes()).hexdigest(),
         annual_all_rows=len(all_annual), annual_all_countries=int(all_annual.Country.nunique()),

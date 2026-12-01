@@ -6,7 +6,7 @@ Source: https://open.dosm.gov.my/data-catalogue/gdp_qtr_nominal
 Usage:
     python fetch_dosm_gdp.py
 
-Saves output to: gdp_qtr_nominal.csv
+Saves output to: data/gdp_qtr_nominal.csv
 """
 
 import os
@@ -16,7 +16,7 @@ import pandas as pd
 # OpenDOSM public API — paginated JSON endpoint
 API_URL = "https://api.data.gov.my/data-catalogue"
 DATASET_ID = "gdp_qtr_nominal"
-OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gdp_qtr_nominal.csv")
+OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "gdp_qtr_nominal.csv")
 
 LIMIT = 1000  # records per page
 
