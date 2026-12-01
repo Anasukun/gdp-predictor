@@ -1,0 +1,23 @@
+column,missing,unique,negative,minimum,maximum
+AMA exchange rate,0,47,0,2.176883332,4.300440878
+IMF based exchange rate,0,47,0,2.176883332,4.300440878
+Population,0,52,0,10306508.0,33573874.0
+Per capita GNI,0,52,0,369.0,10845.0
+"Agriculture, hunting, forestry, fishing (ISIC A-B)",0,52,0,1113478317.0,35828708048.0
+Changes in inventories,1,51,21,-8374798021.0,11101061150.0
+Construction (ISIC F),0,52,0,144157304.0,17359442601.0
+Exports of goods and services,0,51,0,1717415706.0,257000000000.0
+Final consumption expenditure,0,51,0,3023957766.0,263000000000.0
+General government final consumption expenditure,0,52,0,706254369.0,47673379795.0
+Gross capital formation,0,52,0,676527658.0,85741224755.0
+Gross fixed capital formation (including Acquisitions less disposals of valuables),0,52,0,676527658.0,87810973359.0
+Household consumption expenditure (including Non-profit institutions serving households),0,51,0,2317703398.0,218000000000.0
+Imports of goods and services,0,51,0,1596749007.0,230000000000.0
+Manufacturing (ISIC D),0,52,0,567140382.0,87552726157.0
+"Mining, Manufacturing, Utilities (ISIC C-E)",0,50,0,909468360.0,127000000000.0
+Other Activities (ISIC J-P),0,52,0,900709435.0,88341502376.0
+Total Value Added,0,50,0,3731301972.0,369000000000.0
+"Transport, storage and communication (ISIC I)",0,52,0,200360405.0,34558463786.0
+"Wholesale, retail trade, restaurants and hotels (ISIC G-H)",0,52,0,463128150.0,75020946399.0
+Gross National Income(GNI) in USD,0,51,0,3803712243.0,362000000000.0
+Gross Domestic Product (GDP),0,50,0,3864145665.0,373000000000.0

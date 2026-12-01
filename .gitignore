@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Historical binary model files from the superseded annual forecast
+outputs/*.joblib
+outputs/malaysia_clean.csv
+outputs/dosm_quarterly_clean.csv
+outputs/dosm_annual_sum.csv
+outputs/holdout_predictions.csv
+outputs/multiyear_forecast.csv
+outputs/pca_nn_pipeline.joblib
+outputs/pca_nn_eval_pipeline.joblib
