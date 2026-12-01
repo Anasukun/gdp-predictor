@@ -2,14 +2,31 @@
 
 Malaysia-only nominal GDP forecasts for **2027-2031**, using actual quarterly data through **2026 Q3**, standardized PCA, and a small feedforward neural network. The missing 2026 Q4 is predicted separately before summing the five future calendar years. Nominal means current prices, including price effects; these are not inflation-adjusted real GDP forecasts.
 
-## Run
+## Run the Next.js website
+
+Install Node.js 20.9 or later, then run from the project root:
+
+```powershell
+npm ci
+npm run dev
+```
+
+Open `http://localhost:3000`. GDP Outlook starts with annual growth and offers separate charts for the size of the economy and growth capacity. Scenario Explorer compares your growth assumption with the model, and AI Decision Support shows which indicators to investigate for that scenario.
+
+Run `npm run typecheck` and `npm run build` to check and create the static site in `out/`. To preview the export locally, stop the development server and run `python -m http.server 3000 --bind 127.0.0.1 --directory out`. Host `out/` at the root of a static website or CDN. The build uses committed data files and does not fetch updates or train models.
+
+## Refresh the data or run the legacy app
 
 ```powershell
 python -m pip install -r requirements.txt
 python src/pca_nn.py
-python -m streamlit run src/app.py
-python -m pytest -q
+npm run refresh:real-gdp
+npm run build
 ```
+
+The real GDP refresh script downloads the [OpenDOSM annual real GDP series](https://open.dosm.gov.my/data-catalogue/gdp_gni_annual_real). The [BNM potential growth figures](https://www.bnm.gov.my/en/news-publications/all-publications/economic-monetary-review/economic-monetary-review-2025/outlook-policy-in-2026/) are manually transcribed with their publication and period in `data/bnm_potential_growth.json`. When updating that file, record published estimates and projections separately, and preserve gaps for years without a published figure.
+
+Run `python -m streamlit run src/app.py` to open the legacy website. The Python suites can be run with `python -m pytest -q` in an existing analysis workspace. Some legacy suites require local generated files ignored by Git.
 
 The data audit and training run saves reproducible outputs without editing either raw CSV. Run it again after updating data. The script uses root CSVs first and falls back to `data/` only if a root file is absent. Root and `data/` copies matched at this review. Direct script execution works with this computer's isolated Python configuration.
 
@@ -64,7 +81,8 @@ The single complete five-calendar-year test starts at **2020 Q4** and recursivel
 ## Files and limitations
 
 - `src/pca_nn.py`: current data audit, modelling, backtests, scenario simulation and exports.
-- `src/app.py`: current Streamlit app; reads only `pca_nn_*` outputs and the new audit files.
+- `app/`: primary Next.js dashboard, chart views, and static data downloads.
+- `src/app.py`: legacy Streamlit app.
 - `outputs/pca_nn_annual_forecast.csv`: five full forecast years plus any partial-year bridge, with nominal growth and residual-scenario bands.
 - `outputs/pca_nn_backtest.csv`, `pca_nn_metrics.csv`, `pca_nn_annual_backtest.csv`: every origin, horizon, baseline comparison and complete calendar-year backtest.
 - `outputs/pca_nn_pipeline.joblib`: final quarterly model, fitted through the actual cutoff. `pca_nn_eval_pipeline.joblib` is a separate fit ending before the last eight quarters. Saved bundles include cutoff, feature names, units and training count.

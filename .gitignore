@@ -5,6 +5,11 @@ __pycache__/
 venv/
 .env
 .streamlit/secrets.toml
+node_modules/
+.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
 
 # Historical binary model files from the superseded annual forecast
 outputs/*.joblib

@@ -108,4 +108,8 @@ def test_streamlit_app_renders_all_views_without_errors():
     from streamlit.testing.v1 import AppTest
     app = AppTest.from_file(str(ROOT / "src" / "app.py")).run(timeout=30)
     assert not app.exception
-    assert [tab.label for tab in app.tabs] == ["Five-year forecast", "Historical evaluation", "Data and PCA"]
+    assert [tab.label.split("  ", 1)[-1] for tab in app.tabs] == [
+        "GDP Outlook", "Scenario Explorer", "Model Reliability", "Data & Method"
+    ]
+    app.slider[0].set_value(1.0).run(timeout=30)
+    assert not app.exception
