@@ -1,22 +1,33 @@
+# Python
 __pycache__/
 *.py[cod]
-.pytest_cache/
+*.egg-info/
+.eggs/
+build/
+dist/
 .venv/
 venv/
-.env
-.streamlit/secrets.toml
-node_modules/
-.next/
-/out/
-next-env.d.ts
-*.tsbuildinfo
+env/
 
-# Historical binary model files from the superseded annual forecast
-outputs/*.joblib
-outputs/malaysia_clean.csv
-outputs/dosm_quarterly_clean.csv
-outputs/dosm_annual_sum.csv
-outputs/holdout_predictions.csv
-outputs/multiyear_forecast.csv
-outputs/pca_nn_pipeline.joblib
-outputs/pca_nn_eval_pipeline.joblib
+# Env / secrets
+.env
+*.db
+*.sqlite3
+
+# Caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Data artifacts
+data/cache/
+*.joblib
+
+# Node (if Vite migration later)
+node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+Thumbs.db

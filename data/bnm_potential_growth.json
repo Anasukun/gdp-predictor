@@ -1,9 +1,0 @@
-{
-  "publication": "Bank Negara Malaysia Economic and Monetary Review 2025",
-  "source": "https://www.bnm.gov.my/en/news-publications/all-publications/economic-monetary-review/economic-monetary-review-2025/outlook-policy-in-2026/",
-  "observations": [
-    { "year": 2024, "kind": "estimate", "growth": 3.9 },
-    { "year": 2025, "kind": "estimate", "growth": 4.8 },
-    { "year": 2026, "kind": "projection", "low": 4.5, "high": 5.5 }
-  ]
-}
